@@ -19,7 +19,6 @@
 ├── Threat models/
 │   ├── stride-review
 │   └── threat-records
-├── README.md
-└── test.md
+└── README.md
 ```
 <!-- TREE:END -->
