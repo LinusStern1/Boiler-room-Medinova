@@ -1,10 +1,14 @@
+<!-- TREE:START -->
+
+<!-- TREE:END -->
+
 # Team-members
 ```text
 Ibrahim
 Linus
 Naqawi
-Aloumar
-Simon
+Aloumar - SOC-Analytiker
+Simon - Project Lead
 ```
 # table of contents
 
