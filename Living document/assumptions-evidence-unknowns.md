@@ -2,7 +2,7 @@
 **Statusvärden**
 
 | Open | In Progress | Verified | Rejected | Closed |
-|---|---|---|---|
+|---|---|---|---|---|
 | Obehandlad | Aktiv kontroll | Bekräftad | Avfärdad | Hanterad och spårad |
 
 **Säkerhetsgrad**
