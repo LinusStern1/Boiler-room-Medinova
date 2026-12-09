@@ -1,7 +1,8 @@
 <!-- TREE:START -->
 ```text
 ├── Ai/
-│   └── Ai-usage.md
+│   ├── Ai-usage.md
+│   └── Mohamed.A- AI-use log
 ├── Compliance/
 │   └── applicability-matrix.md
 ├── Diagrams/
@@ -15,6 +16,7 @@
 │   ├── risk-register-v1.xlsx
 │   └── scoring-rationale.md
 ├── Team/
+│   ├── job-ad-analysis.md
 │   ├── task-board-export.md
 │   └── working-agreement.md
 ├── Threat models/
