@@ -11,7 +11,7 @@ flowchart TD
     PAT["Patient / kund"]
 
     CEO --- HR
-    HR --- IT
+    CEO --- IT
     HR --- LAK
     HR --- REC
     IT --- EXT
