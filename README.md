@@ -7,6 +7,7 @@
 │   └── applicability-matrix.md
 ├── Diagrams/
 │   ├── data-flows.md
+│   ├── OrgStruktur.md
 │   └── system-context.md
 ├── Living document/
 │   ├── assumptions-evidence-unknowns.md
