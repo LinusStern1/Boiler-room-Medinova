@@ -27,21 +27,24 @@ och källa eller beslut kan följas i efterhand.
 ## Evidens logg
 | Evidens ID | Observation | Källa / plats  | Insamlad av / datum | Tillförlitlighet | Relaterade ID  | Kommentar |
 |---|---|---|---|---|---|---|
-|E-001  |MediNova är en svensk specialistvårdgivare med cirka 60 medarbetare.  |Welcome to MediNova, bild 3 (även i intervjun)  | Gruppen / 2026-12-07 | Hög |  |  |
+| E-001 | MediNova är en svensk specialistvårdgivare med cirka 60 medarbetare.  |Welcome to MediNova, bild 3 (även i intervjun)  | Gruppen / 2026-12-07 | Hög |  |  |
 | E-002 | MediNova har patientportal och elektroniska patientjournaler. | Client briefing | Gruppen / 2026-12-07 | Hög  | 	A-004, U-003, U-004 |Var systemen finns framgår inte.  |
-|E-003  |MediNova använder Microsoft 365.  | Client briefing |Gruppen / 2026-12-07  | Hög | U-009 |Vad det används till framgår inte.  |
+| E-003 | MediNova använder Microsoft 365.  | Client briefing |Gruppen / 2026-12-07  | Hög | U-009 |Vad det används till framgår inte.  |
 | E-004 | MediNova har uppkopplad diagnostikutrustning. | Client briefing  |Gruppen / 2026-12-07  |Hög  | U-008 | Hur den är uppkopplad framgår inte. |
 | E-005 | MediNova använder externa betaltjänster och har delvis outsourcad IT. | Client briefing | Gruppen / 2026-12-07 | Hög | A-001, A-006, U-001, U-010 |  |
 | E-006 | MediNova har begränsad intern säkerhetskapacitet. | Client briefing | Gruppen / 2026-12-07 | Hög | A-001, U-006 |  |
 | E-007 | Klienten uppger att tvåstegsverifiering med Microsoft används för patientinformation. | Client meeting | Gruppen 2026-07-12 | Medel | A-003, U-005 | Klientuppgift, ej verifierad. Oklart vilka system och användare det gäller. |
 | E-008 | Klienten uppger att patientinformation lagras lokalt "enligt GDPR". | Client meeting | Gruppen 2026-12-07 | Medel | A-002, U-003 | Klientuppgift, ej verifierad. GDPR kräver inte i sig lokal lagring, så motiveringen behöver kontrolleras. |
 | E-009 | Klienten uppger att patientuppgifter hanteras internt och betalning externt. | Client meeting | Gruppen 2026-12-07 | Medel | Klientuppgift, ej verifierad. Bokning är noterad med frågetecken. |  |
-|E-010  | Klienten uppger att läkare bara har tillgång till sina egna patienters information. | Client meeting  | Gruppen 2026-12-07 | Medel | U-005 | Klientuppgift, ej verifierad. Oklart om det styrs tekniskt eller genom rutin. |
+| E-010 | Klienten uppger att läkare bara har tillgång till sina egna patienters information. | Client meeting  | Gruppen 2026-12-07 | Medel | U-005 | Klientuppgift, ej verifierad. Oklart om det styrs tekniskt eller genom rutin. |
 | E-011 | Klienten uppger att externa partner har tillgång genom "portalen". | Client meeting | Gruppen 2026-07-12 | Medel | A-004, U-004| Klientuppgift, ej verifierad. |
 | E-012 | Anteckning om att system kan ligga nere i mer än 48 timmar. | Client meeting | Gruppen 2026-12-07 | Låg | U-002 | Noterat med frågetecken. Använd inte som fakta förrän U-002 är besvarad. |
 | E-013 | Klienten nämner bokning, tidskrivning, recepthantering, journaler och betalning. | Client meeting | Gruppen 2026-12-07 | Medel | A-005, U-002, U-003 | Klientuppgift, ej verifierad. Remittering är noterad med frågetecken. |
 | E-014 | Gruppens uppdrag är att förstå och bedöma säkerhetsläget, inte att ändra i systemen. | Client breefing | Gruppen 2026-12-07 | Hög | - |Besvarar gruppens fråga om vårt ansvar.  |
-
+| E-015 | MediNova är kopplad till 1177 | Client breefing | Gruppen 2026-12-9 | Hög | E-002 | MediNova har koppling till 1177 för att patienter ska nå dem via deras system. |
+| E-016 | MediNova är kopplad till försäkringskassan | Client breefing | Gruppen 2026-12-9 | Hög | E-002 | MediNova har koppling till försäkringskassan enlight "krav" (Updatera ned lag) för errsätning. |
+| E-017 | MediNova har inga riktlinjer / Regelverk för AI användning | Client breefing | Gruppen 2026-12-9 | Medel | E-008 | MediNova har inga regler eller riktlinjer på tre år. |
+| E-018 | MediNova är aktiva i fyra regioner. | Client breefing | Gruppen 2026-12-9 | Medel | - | MediNova är aktiva i fyra regioner; Götaland, Stockholm, ... |
 
 ## Unknowns-logg
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
