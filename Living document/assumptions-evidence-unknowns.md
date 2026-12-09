@@ -1,5 +1,6 @@
 # Reading Guide
 **Statusvärden**
+
 | Open | In Progress | Verified | Rejected | Closed |
 |---|---|---|---|
 | Obehandlad | Aktiv kontroll | Bekräftad | Avfärdad | Hanterad och spårad |
@@ -45,7 +46,6 @@ och källa eller beslut kan följas i efterhand.
 ## Unknowns-logg
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | nformationsägare / källa | Deadline | Utfall / relaterad evidens |
 |---|---|---|---|---|---|---|
-<<<<<<< HEAD
 | U-001 | Vilken åtkomst har IT-leverantören, och vem hos MediNova godkänner adminbehörigheter? | Avgör trust boundaries och vem som har störst makt i systemen. | Hög | Klienten, IT-leverantören | - | - |
 | U-002 |Vilka system gäller 48 timmar, är det en gräns de klarar eller något som har hänt, och vad gör personalen under tiden?  | Avgör hur vi bedömer tillgänglighet och prioriterar tillgångar. | Hög | Klient | - | E-012, E-013 |
 | U-003 |Vilka system finns lokalt respektive i molnet eller hos leverantör, och vem driftar dem?  | Vi kan inte rita systemdiagrammet utan det. | Hög |Klienten, IT-leverantören  | - | E-002, E-008, E-009, E-013 |
@@ -56,8 +56,6 @@ och källa eller beslut kan följas i efterhand.
 | U-008 | Hur är diagnostikutrustningen uppkopplad, och vem underhåller den? | Påverkar systemgränser och externa beroenden. | Medel | Klienten, IT-leverantören | - | E-004 |
 | U-009 | Vad används Microsoft 365 till, och hanteras patientuppgifter där? | Känslig information kan finnas utanför journalsystemet. | Medel | Klient | - |E-003|
 | U-010 | Hur går en betalning till, och hanterar MediNova själva kortuppgifter? | Påverkar dataflöden och om PCI DSS (Payment Card Industry Data Security Standard) kan vara aktuellt. | Låg | Klienten, betaltjänsten | - |E-005, E-009|
-=======
-|  |  |  |  |  |  |  |
 
 
 # Veckovis Review
@@ -67,4 +65,3 @@ och källa eller beslut kan följas i efterhand.
 - [ ] Vilken post har högst kombination av påverkan och osäkerhet?
 - [ ] Vilka risker, beslut eller åtgärder behöver uppdateras i det levande dokumentet?
 - [ ] Kan en utomstående följa kedjan från källa till slutsats?
->>>>>>> b2a1d08365c93627b93ae1a32507c6d24c2d587f
