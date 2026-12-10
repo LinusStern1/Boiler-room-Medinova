@@ -17,8 +17,6 @@
 │   ├── risk-register-v1.xlsx
 │   └── scoring-rationale.md
 ├── Team/
-│   ├── Simon/
-│   │   └── HR-to-Human.md
 │   ├── job-ad-analysis.md
 │   ├── task-board-export.md
 │   └── working-agreement.md
