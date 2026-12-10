@@ -14,7 +14,7 @@
 
 | Datum | Fråga | Svar | Verifiering |
 |-------|-------|------|-------------|
-|       |       |      |             |
+|   2026-12-08    | "Strukturera upp hur jag kan logga i A-E-U dokumentet      |  Den strukturerade upp Evidens, Unknowns och assumptions till mig    |    -         |
 
 ### Ibrahim  
 
