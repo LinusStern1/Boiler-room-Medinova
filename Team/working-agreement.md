@@ -1,9 +1,9 @@
 # Team-members Hundarana
-Aloumar  SOC-analytiker
-Ibrahim  GRC-specialist
-Linus  Informationssäkerhetsansvarig
-Naqawi  Cybersäkerhetsrådgivare
-Simon  Projektledare, Scrum master
+Aloumar  SOC-analytiker  
+Ibrahim  GRC-specialist  
+Linus  Informationssäkerhetsansvarig  
+Naqawi  Cybersäkerhetsrådgivare  
+Simon  Projektledare, Scrum master  
 
 ## Regler
 
@@ -17,22 +17,22 @@ Skriv AI log i [Ai/Ai-usage](/Ai/Ai-usage.md).
 
 Varje person ska ha sin egen tabell.
 
-## Kommunikation
-Via slack
+### Kommunikation
+Via slack  
 Uppgifter tilldelas slutet av lektion
 
-## Mötetider
+### Mötetider
 Måndag och Onsdag avstämming.
 
-## Boiler room
+### Boiler room
 Meddela gärna dagen före måndag om det inte går vara på plats.
 
 
-## Definition of Done
+### Definition of Done
 
 Uppgiften ska vara redo review och en av gruppen ska granska.
 
-## Merging branches
+### Merging branches
 
 Varje person  är ansvarig till att merga sin branch till main.
 
