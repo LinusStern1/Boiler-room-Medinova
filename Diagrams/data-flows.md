@@ -1,3 +1,11 @@
+# Data-Flows Basic
+
+## Läshänvisning.
+
+`...` = Dotted line is encrypted.
+`-->` = Arrows are one way.
+`---` = Two-ways-handshake.
+
 ```mermaid
 flowchart TD
     Patient["Patient"]
