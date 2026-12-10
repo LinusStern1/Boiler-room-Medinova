@@ -8,7 +8,7 @@
 
 | Datum | Fråga | Svar | Verifiering |
 |-------|-------|------|-------------|
-|       |       |      |             |
+| 2026-12-9 | "Kan du hjälpa mig peka utt ny information, eller information som kan relatera med A/E/U." (Infoga egna antekningar som context) | Claude: "Här är den nya information sammanfattad..." | Informationen lästes igenom nogagrant med noteringar, Kräver att kolla inspelningen i framtiden. |
 
 ### Linus  
 
