@@ -26,3 +26,10 @@ Måndag och Onsdag avstämming.
 
 ## Boiler room
 Meddela gärna dagen före måndag om det inte går vara på plats.
+
+
+# Merging branches
+
+Varje person  är ansvarig till att merga sin branch till main.
+
+Ibrahim kommer merga main till alla branches så att alla har de senaste version varje fredag.
