@@ -1,9 +1,9 @@
 # Team-members Hundarana
-Aloumar  SOC-analytiker  
-Ibrahim  GRC-specialist  
-Linus  Informationssäkerhetsansvarig  
-Naqawi  Cybersäkerhetsrådgivare  
-Simon  Projektledare, Scrum master  
+Aloumar - SOC-analytiker  
+Ibrahim - GRC-specialist  
+Linus - Informationssäkerhetsansvarig  
+Naqawi - Cybersäkerhetsrådgivare  
+Simon - Projektledare, Scrum master  
 
 ## Regler
 
