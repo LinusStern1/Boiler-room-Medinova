@@ -1,9 +1,9 @@
 # Team-members Hundarana
-Aloumar  
-Ibrahim  
-Linus  
-Naqawi  
-Simon  
+Aloumar  SOC-analytiker
+Ibrahim  GRC-specialist
+Linus  Informationssäkerhetsansvarig
+Naqawi  Cybersäkerhetsrådgivare
+Simon  Projektledare, Scrum master
 
 ## Regler
 
@@ -18,11 +18,11 @@ Skriv AI log i [Ai/Ai-usage](/Ai/Ai-usage.md).
 Varje person ska ha sin egen tabell.
 
 ## Kommunikation
-
 Via slack
+Uppgifter tilldelas slutet av lektion
 
 ## Mötetider
-Onsdagar förmiddag under workshop.
+Måndag och Onsdag avstämming.
 
 ## Boiler room
 Meddela gärna dagen före måndag om det inte går vara på plats.
