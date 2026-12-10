@@ -38,6 +38,7 @@ flowchart TD
     Vardpersonal --- M365
     Vardpersonal --- Diagnostikutrustning
     Diagnostikutrustning --- Labb
+    Labb --> MFA
 
     classDef green fill:#60a917,stroke:#2D7600,color:#ffffff
     classDef blue fill:#1ba1e2,stroke:#006EAF,color:#ffffff
