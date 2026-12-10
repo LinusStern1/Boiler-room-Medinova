@@ -22,18 +22,18 @@ flowchart TD
     Labb["Labb"]
     M365["Microsoft 365 kommunikation"]
 
-    Patient --> BankID
-    BankID -.- Portal1177
-    Portal1177 --- Patientportal
-    Patientportal -.- Betalning
-    Patientportal -.- EPJ
-    Patientportal --> LokalaServrar
-    EPJ -.- Portal1177
-    EPJ -.- LokalaServrar
-    EPJ --- Vardpersonal
+    Patient -->|inloggning| BankID
+    BankID -.-|identitet| Portal1177
+    Portal1177 ---|bokning, ärenden| Patientportal
+    Patientportal -.-|betalning| Betalning
+    Patientportal -.-|bokningsdata| EPJ
+    Patientportal -->|lagring| LokalaServrar
+    EPJ -.-|journalinsyn| Portal1177
+    EPJ -.-|lagring| LokalaServrar
+    EPJ ---|krypterad-syn| Vardpersonal
     Betalning -.- Vardpersonal
     OutsourcadIT --> Betalning
-    Vardpersonal --> MFA
+    Vardpersonal -->|autentisering| MFA
     MFA -.-> EPJ
     Vardpersonal --- M365
     Vardpersonal --- Diagnostikutrustning
