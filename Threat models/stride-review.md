@@ -44,7 +44,7 @@ Analysen skapar en bild av hot och vad vi ser så vi kan föruslå åtgärder f�
 
 ## 2. Element-inventering (från DFD)
 
-**Elementtyp:** EE = External entity · P = Process · DS = Data store · DF = Data flow · TB = Trust boundary
+**Elementtyp:** EE = External entity · P = Process · DS = Data store · DF = Data flow · TB = Trust boundary · EHR = Electronic Health Record (elektronisk patientjournal) · IdP = Identity Provider (identitetsleverantör)
 
 ### DF-1 Patientinloggning
 | Ref | Element | Typ | Data som hanteras | Protokoll | Trust boundary passeras? | Känt eller antaget? |

@@ -1,0 +1,17 @@
+## 6. Threat records
+
+### T-03: Patient­inloggning kan inte styrkas i efterhand
+
+| Fält | Innehåll |
+|---|---|
+| **Threat ID** | T-03 |
+| **Component or data flow** | E2 Patientportal och inloggningshändelsen, utlöst via F1.1 Patient -> Portal |
+| **STRIDE category** | Repudiation |
+| **Motivering för kategorin** | Hotet gäller inte att någon tar sig in utan att MediNova i efterhand **inte kan visa vem som loggade in, när och varifrån**. Bristen gäller spårbarhet, inte autentisering eller konfidentialitet. |
+| **Threat scenario** | En patient hävdar att hen inte har loggat in i portalen och inte gjort en viss bokning eller sett vissa uppgifter. Det kan vara sant, om någon använt patientens inloggningsuppgifter, eller osant. MediNova kan inte avgöra vilket, eftersom inloggningshändelser inte loggas med tillräcklig detalj eller kan ändras i efterhand. |
+| **Attack path / prerequisites** | 1. En inloggning sker med ett patientkonto (legitim eller med stulna uppgifter). 2. Portalen utfärdar en session via cookie/token som gäller i 30 minuter (E-031, E-032). 3. Under sessionen sker handlingar, till exempel bokning eller visning av uppgifter. 4. Patienten förnekar handlingen i efterhand. **Förutsättningar:** inloggning och sessionshändelser loggas inte, eller loggas utan användar-ID, tidsstämpel eller källa, eller loggarna går att radera eller ändra, eller identifieringen binder inte kontot säkert till en person. *Inget av detta är bekräftat (se unknowns).* |
+| **Potential consequence** | **Verksamhet:** MediNova kan inte utreda misstänkt obehörig åtkomst (E-019) eller intrånget (E-020), och kan därmed inte bedöma om en personuppgiftsincident har skett eller om anmälan till IMY krävs (U-011). **Patient:** en patient som utsatts för kontokapning får inte hjälp att visa det. **Integritet/ekonomi:** tvister om bokningar och betalningar kopplade till kontot (E-026) kan inte avgöras. |
+| **Proposed control** | Loggning av autentiseringshändelser i portal och IdP (lyckade och misslyckade inloggningar, utfärdade sessioner/tokens, utloggning och timeout) med användar-ID, synkroniserad tidsstämpel (NTP) och källa. Loggarna skickas till en central lagring som är skyddad mot ändring och radering och har en separat behörighet. En rutin bestämmer hur länge loggarna sparas och vem som följer upp dem. |
+| **Varför controlen adresserar scenariot** | Den minskar **konsekvensen**: när en patient förnekar en inloggning finns det evidens att jämföra mot. Skyddet mot ändring gör att evidensen håller. Kontrollen hindrar inte inloggningen i sig (det gör kontroller mot Spoofing). Om identifieringen är stark, till exempel e-legitimation (A-010), väger loggarna tyngre eftersom kontot då är bundet till en person. |
+| **Assumptions and unknowns** | **U-007:** vad loggas, var och vem har åtkomst? Det är helt obesvarat och är det centrala för denna threat. **U-015 / A-010:** vilket identifieringssystem används i portalen? **E-032:** gäller 30 minuter efter inaktivitet eller absolut tid? **U-001:** har IT-leverantören adminbehörighet och kan därmed ändra loggar? Föreslagen ny post: **U-019** (se nedan). |
+| **Källa / underlag** | Data flows (DF-1), STRIDE.pdf (Repudiation: röda flaggor och kontrollfrågor), E-019, E-020, E-026, E-031, E-032. AI-förslag: ja, verifierat mot A/E/U och systemmodellen, ska föras in i AI-use log. |
