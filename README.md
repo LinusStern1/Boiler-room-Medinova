@@ -13,6 +13,7 @@
 │   ├── asset.md
 │   ├── assumptions-evidence-unknowns.md
 │   ├── Masterlogg.md
+│   ├── medinova-it-struktur.md
 │   ├── medinova-security-assessment.md
 │   └── Org-Struktur.md
 ├── Risk/
