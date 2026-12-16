@@ -4,10 +4,6 @@ on:
   push:
     branches:
       - main
-      - Simon
-      - Ibrahim
-      - Linus
-      - mohammed
     paths-ignore:
       - 'README.md'
 

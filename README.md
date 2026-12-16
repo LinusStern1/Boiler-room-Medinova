@@ -10,9 +10,11 @@
 │   ├── OrgStruktur.md
 │   └── system-context.md
 ├── Living document/
+│   ├── asset.md
 │   ├── assumptions-evidence-unknowns.md
 │   ├── Masterlogg.md
-│   └── medinova-security-assessment.md
+│   ├── medinova-security-assessment.md
+│   └── Org-Struktur.md
 ├── Risk/
 │   ├── risk-register-v1.xlsx
 │   └── scoring-rationale.md

@@ -21,11 +21,11 @@ Skriv AI log i [Ai/Ai-usage](/Ai/Ai-usage.md).
 Varje person ska ha sin egen tabell.
 
 ### Kommunikation
+
 - slack för kommunikation.
 - Meddela gruppen vid frånvaro i god tid.
 - Problem och blockerare lyfts tidigt.
 - Uppgifter tilldelas slutet av lektion
-
 
 ### Mötetider
 Måndag och Onsdag avstämming.
@@ -35,7 +35,6 @@ Medela **Minst En Dag** i förväg om du inte kan komma till Boiler Room. Kravet
 
 
 ### Definition of Done
-
 Uppgiften ska vara redo review och en av gruppen ska granska.
 - [ ] Inehåller materialet giltig och sann infrormation?
 - [ ] Om dokument är bifogade, är de sanna och fullständiga?
@@ -43,7 +42,6 @@ Uppgiften ska vara redo review och en av gruppen ska granska.
 - [ ] Är formatet läsbart och väll strukturerat?
 
 ### Merging branches
-
 - Varje person arbetar på sin egna branch.
 - Varje person är ansvarig till att merga sin branch till main.
 - Ibrahim kommer merga main till alla branches så att alla har de senaste version varje fredag.
