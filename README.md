@@ -10,6 +10,7 @@
 │   ├── OrgStruktur.md
 │   └── system-context.md
 ├── Living document/
+│   ├── asset.md
 │   ├── assumptions-evidence-unknowns.md
 │   ├── Masterlogg.md
 │   ├── medinova-security-assessment.md
