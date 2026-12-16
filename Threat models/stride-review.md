@@ -17,13 +17,13 @@
 ### 1.1 Syfte
 *Varför gör vi den här analysen?*
 
--
+Analysen skapar en bild av hot och vad vi ser så vi kan föruslå åtgärder för problem med hjälp av Stride.
 
 ### 1.2 Scope
 | Ingår | Ingår inte |
 |---|---|
 | DF-1 Patientinloggning | |
-| DF-2 Visa laboratoriesvar | |
+| DF-3 Visa laboratoriesvar | |
 | | |
 
 ### 1.3 Assets som ska skyddas

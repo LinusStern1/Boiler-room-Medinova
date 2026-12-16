@@ -15,19 +15,20 @@ och källa eller beslut kan följas i efterhand.
 ```
 
 ## Antagnings Logg
-| Assumption ID | Antagande | Grund / relaterad evidens | Säkerhet | Konsekvens om fel | Verifieringsmetod | Påverkan om fel / obesvarad | Ägare / status |
-|---|---|---|---|---|---|---|---|
+| Assumption ID | Antagande | Grund / relaterad evidens | Säkerhet | Konsekvens om fel | Verifieringsmetod | Ägare / status |
+|---|---|---|---|---|---|---|
 |A-001|IT-leverantören har adminbehörighet i MediNovas system.|E-005, E-006|Medel|Vi ritar fel gräns mellan MediNova och leverantören.| Fråga klienten och be att få se avtal eller behörighetslista (U-001). |  |  |
 | A-002 |"Lagras lokalt" betyder att journalsystemet körs på en server hos MediNova.  | E-008, E-009 | låg | Journaldata kan ligga hos en leverantör eller i molnet, och då blir dataflödena fel.  | Fråga var servern står och vem som driftar den (U-003). |  |
 |A-003  |Personalen loggar in i journalsystemet med säkerhetskort och lösenord.  | Gruppens gissning före klientsvaren. Kan krocka med E-007. |låg | Vi beskriver fel inloggning i dataflödet. |Be klienten beskriva en inloggning steg för steg (U-005).  |  |
 |A-004  |Portalen som externa partner använder är samma som patientportalen.  | E-002, E-011 | låg |Vi missar ett system eller blandar ihop patienters och partners åtkomst. | Fråga vilken portal som avses (U-004). |  |
 |  A-005 |Journal-, boknings- och betalsystem är de mest verksamhetskritiska tjänsterna.  | Gruppens bedömning, E-013 | Medel | Vi prioriterar fel tillgångar. | Låt klienten rangordna tjänsterna (U-002). |  |
 | A-006 |Den externa betaltjänsten hanterar alla kortuppgifter.  | E-005, E-009 |låg  | Kortuppgifter kan finnas hos MediNova utan att vi räknar med det. | Be klienten beskriva en betalning steg för steg (U-010). |  |
-| A-007 | Intrånget (E-020) och obehörigas åtkomst (E-019) är samma problem och gäller journalsystemet. | E-019, E-020 | Låg | Vi utreder en händelse när det kan vara två olika: intern felbehörighet och extern attack. | Be klienten beskriva varje händelse separat: när, vilket system och hur den upptäcktes (U-011, U-012). | Hög: styr hela incidentanalysen. | Gruppen / Open |
-| A-008 | Personal har matat in patientuppgifter i externa AI-tjänster. | E-027, E-029 | Låg | Vi över- eller underskattar risken för dataläckage och GDPR-överträdelse. | Fråga vilka tjänster och konton som används, och om möjligt anonym enkät till personalen (U-013). | Hög: kan innebära personuppgiftsincident. | Gruppen / Open |
-| A-009 | Meddelandena till HR är phishing eller social engineering. | E-030 | Medel | Vi missar en pågående attack, eller felklassar ett legitimt internt flöde. | Be att få se exempel på meddelanden och fråga om någon har agerat på dem (U-014). | Hög: kan vara ett aktivt angrepp. | Gruppen / Open |
-| A-010 | Identifieringen i patientportalen sker med BankID eller annan e-legitimation. | E-025 | Låg | Vi beskriver fel autentisering för patienter i dataflödet. | Fråga vilket identifieringssystem som används och för vilka användare (U-015). | Medel | Gruppen / Open |
-| A-011 | Boknings- och betalsystemet delar data, så betalningsuppgifter kopplas till patientens identitet. | E-026 | Låg | Vi missar ett dataflöde med känsliga uppgifter mellan två system. | Be klienten visa flödet från bokning till betalning (U-010). | Medel | Gruppen / Open |
+| A-007 | Intrånget (E-020) och obehörigas åtkomst (E-019) är samma problem och gäller journalsystemet. | E-019, E-020 | Låg | Vi utreder en händelse när det kan vara två olika: intern felbehörighet och extern attack. | Be klienten beskriva varje händelse separat: när, vilket system och hur den upptäcktes (U-011, U-012). | Gruppen / Open |
+| A-008 | Personal har matat in patientuppgifter i externa AI-tjänster. | E-027, E-029 | Låg | Vi över- eller underskattar risken för dataläckage och GDPR-överträdelse. | Fråga vilka tjänster och konton som används, och om möjligt anonym enkät till personalen (U-013). | Gruppen / Open |
+| A-009 | Meddelandena till HR är phishing eller social engineering. | E-030 | Medel | Vi missar en pågående attack, eller felklassar ett legitimt internt flöde. | Be att få se exempel på meddelanden och fråga om någon har agerat på dem (U-014). | Gruppen / Open |
+| A-010 | Identifieringen i patientportalen sker med BankID eller annan e-legitimation. | E-025 | Låg | Vi beskriver fel autentisering för patienter i dataflödet. | Fråga vilket identifieringssystem som används och för vilka användare (U-015). | Gruppen / Open |
+| A-011 | Boknings- och betalsystemet delar data, så betalningsuppgifter kopplas till patientens identitet. | E-026 | Låg | Vi missar ett dataflöde med känsliga uppgifter mellan två system. | Be klienten visa flödet från bokning till betalning (U-010). | Gruppen / Open |
+| A-012 | Cookies är kryperade med TLS eller HTMLS | E-031, Dataskydslagen | Medel | Företagets login och sessioner är öppet för alla koplade till nätverket. | - |  |
 
 ## Evidens logg
 | Evidens ID | Observation | Källa / plats  | Insamlad av / datum | Tillförlitlighet | Relaterade ID  | Kommentar |
@@ -62,6 +63,8 @@ och källa eller beslut kan följas i efterhand.
 | E-028 | En IT-chef varnade på ett personalmöte för att gratisversioner av AI-tjänster kan ge leverantören rättigheter till den data man matar in. | Client meeting | Gruppen / 2026-12-09 | Låg | E-027, U-013 | Andrahandsuppgift, "för ett tag sedan". Påståendet behöver kontrolleras mot respektive tjänsts villkor. |
 | E-029 | Ledningen oroar sig för att personal har matat in patientdata i AI-modeller. | Client meeting | Gruppen / 2026-12-09 | Medel | A-008, U-013 | Oro, inte bekräftat. Om det stämmer kan det vara en personuppgiftsincident. |
 | E-030 | HR får meddelanden från okänd avsändare med uppmaning att skriva och vidarebefordra meddelanden till chefer. | Client meeting | Gruppen / 2026-12-09 | Medel | A-009, U-014 | Mönstret liknar social engineering, t.ex. VD-bedrägeri. |
+| E-031 | login använder sig av cookies / Autherisation tokens | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
+| E-032 | Login sessioner är öppna i 30 minuter | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
 
 ## Unknowns-logg
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
@@ -84,6 +87,7 @@ och källa eller beslut kan följas i efterhand.
 | U-016 | Vad grundar IT-leverantören sitt påstående om att det är säkert på (avtal, certifieringar, revisioner)? | Avgör hur mycket vi kan lita på leverantörens bedömning. | Medel | IT-leverantören | - | E-022 |
 | U-017 | Hur påverkar tillväxten IT-miljön: nya regioner, system, personal eller leverantörer? | Påverkar attackyta och prioritering framåt. | Låg | Klient | - | E-018, E-021 |
 | U-018 | Vilka data skickas till och från 1177 och Försäkringskassan, och hur är kopplingarna skyddade? | Externa dataflöden med känsliga uppgifter och trust boundaries. | Medel | Klienten, IT-leverantören | - | E-015, E-016 |
+
 
 # Veckovis Review
 - [ ] Vilka nya evidensposter har tillkommit och vilka tidigare slutsatser påverkas?
