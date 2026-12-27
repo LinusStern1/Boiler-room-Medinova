@@ -88,6 +88,8 @@ och källa eller beslut kan följas i efterhand.
 | U-017 | Hur påverkar tillväxten IT-miljön: nya regioner, system, personal eller leverantörer? | Påverkar attackyta och prioritering framåt. | Låg | Klient | - | E-018, E-021 |
 | U-018 | Vilka data skickas till och från 1177 och Försäkringskassan, och hur är kopplingarna skyddade? | Externa dataflöden med känsliga uppgifter och trust boundaries. | Medel | Klienten, IT-leverantören | - | E-015, E-016 |
 | U-019 | Loggas inloggningar och sessioner i patientportalen/IdP (användar-ID, tid, källa, lyckad/misslyckad), hur länge sparas de och kan de ändras eller raderas? | Avgör om en inloggning kan styrkas i efterhand (T-03) och om incidenter som E-019/E-020 kan utredas. | Hög | Klienten, IT-leverantören (E-023) | - | U-007, E-031, E-032 |
+| U-020 | Har portalen skydd mot överbelastning, rate-limiting och tidgränsare | Risk för systemet blir otillgänglig vid DDoS attack | Hög | Klient | - | E-002, E-012, E-025 |
+| U-021 | Övervakas överbelastning och vem larmas? | Viktig att veta när incident händer och kan motverka det för att behålla Availibity | Medel | Klient | - | |
 
 # Veckovis Review
 - [ ] Vilka nya evidensposter har tillkommit och vilka tidigare slutsatser påverkas?
