@@ -1,210 +1,158 @@
 # STRIDE Review – MediNova patientportal
-
+ 
 | | |
 |---|---|
-| **Version** | v0.1 (workshop 16/12) |
-| **Ansvarig för analys** | |
+| **Version** | v1.1 (utkast för peer review) |
+| **Ansvarig för analys** | Simon |
 | **Peer reviewer (annan grupp)** | |
-| **Senast uppdaterad** | |
+| **Senast uppdaterad** | 2026-12-27 |
 | **Länkar** | [Data flows](../Diagrams/data-flows.md) · [System context](../Diagrams/system-context.md) · [Threat records](threat-records.md) · [A/E/U](../Living%20document/assumptions-evidence-unknowns.md) · [AI-use log](../Ai/Ai-usage.md) |
-
+ 
 > **Arbetsregel:** Skriv bara det som går att stödja i systemmodellen eller i etablerade MediNova-fakta. Allt annat är ett *assumption* eller *unknown* och förs in i A/E/U, inte skrivs som fakta.
-
+ 
 ---
-
+ 
 ## 1. Förberedelser: syfte, scope och antaganden
-
+ 
 ### 1.1 Syfte
 *Varför gör vi den här analysen?*
-
+ 
 Analysen skapar en bild av hot och vad vi ser så vi kan föruslå åtgärder för problem med hjälp av Stride.
-
+ 
 ### 1.2 Scope
 | Ingår | Ingår inte |
 |---|---|
-| DF-1 Patientinloggning | |
-| DF-3 Visa laboratoriesvar | |
-| | |
-
+| DF-1 Patientinloggning | Microsoft 365 och e-post |
+| DF-2 Visa laboratoriesvar | Betaltjänst och bokning som egna flöden |
+| Patientportal, WAF, IdP, EHR och patient data repository | Diagnostikutrustning, 1177 och Försäkringskassan |
+| | Backup, nyckelhantering och personalens egna flöden |
+ 
+**Begränsning:** T-04 bygger på ett personal- eller leverantörskonto, men personalens åtkomst till journalsystemet finns inte som eget flöde i modellen.
+ 
 ### 1.3 Assets som ska skyddas
 | Asset | Typ (PU / hälsodata / tillgänglighet / annat) | Varför viktig för MediNova |
 |---|---|---|
-| Patientens inloggningsuppgifter | | |
-| Autentiseringstoken / session | | |
-| Laboratoriesvar | Hälsodata (känsliga PU) | |
-| | | |
-
+| Patientens inloggningsuppgifter | PU | Ger åtkomst till patientens konto |
+| Autentiseringstoken / session | PU / annat | Den som har en giltig session kan agera som patienten |
+| Laboratoriesvar | Hälsodata (känsliga PU) | Underlag för medicinska beslut |
+| Patientportalen | Tillgänglighet | Patienternas väg till bokning och provsvar |
+ 
 ### 1.4 Antaganden och constraints
 | ID | Antagande / constraint | Stöd (fakta/källa) eller "ej bekräftat" | Förd till A/E/U? |
 |---|---|---|---|
-| A-01 | | | ☐ |
-| A-02 | | | ☐ |
-
+| A-002 | Journalsystemet ligger i MediNovas interna nät | E-008 (klientuppgift), E-033 (nätverksdiagram) | ☑ |
+| A-010 | Patienter identifieras med BankID eller annan e-legitimation | Ej bekräftat (U-015) | ☑ |
+| – | Stegen i DF-1 och DF-2 följer kursens undervisningsmodell | Ej bekräftat | ☐ |
+| – | Inloggning använder cookies/token med 30 minuters session | E-031, E-032 (uppgift från IT-ansvarig) | ☑ |
+ 
 ---
-
+ 
 ## 2. Element-inventering (från DFD)
-
+ 
 **Elementtyp:** EE = External entity · P = Process · DS = Data store · DF = Data flow · TB = Trust boundary · EHR = Electronic Health Record (elektronisk patientjournal) · IdP = Identity Provider (identitetsleverantör)
-
+ 
 ### DF-1 Patientinloggning
 | Ref | Element | Typ | Data som hanteras | Protokoll | Trust boundary passeras? | Känt eller antaget? |
 |---|---|---|---|---|---|---|
-| E1 | Patient | EE | Användarnamn, lösenord | – | | |
-| E2 | Patientportal | P | | | | |
-| E3 | Identity provider (IdP) | P | | | | |
-| E4 | Användarkontodatabas | DS | | | | |
-| F1.1 | Patient → Portal: credentials | DF | | ? | | |
-| F1.2 | Portal → IdP: authentication request | DF | | ? | | |
-| F1.3 | IdP → DB: credential check | DF | | ? | | |
-| F1.4 | DB → IdP: verification result | DF | | ? | | |
-| F1.5 | IdP → Portal: authentication token | DF | | ? | | |
-| F1.6 | Portal → Patient: login confirmation | DF | | ? | | |
-
+| E1 | Patient | EE | Inloggningsuppgifter (metod okänd, U-015) | – | – | Känt |
+| E2 | Patientportal | P | Inloggningsuppgifter, token/session | – | – | Känt |
+| E3 | Identity provider (AD/Entra ID) | P | Identitet, token | – | – | Känt (E-033) |
+| E7 | Reverse proxy / WAF | P | Trafik mellan portal och internt nät | – | – | Känt (E-033) |
+| F1.1 | Patient → Portal: credentials | DF | Inloggningsuppgifter | Okänt | TB-1 | Antaget |
+| F1.2 | Portal → IdP (via WAF): authentication request | DF | Inloggningsuppgifter | Okänt | TB-2 | Antaget |
+| F1.5 | IdP → Portal (via WAF): token | DF | Token | Okänt | TB-2 | Antaget (jfr E-031) |
+| F1.6 | Portal → Patient: login confirmation | DF | Session/cookie | Okänt | TB-1 | Antaget |
+ 
+*Numren F1.3 och F1.4 används inte: modellen visar ingen separat kontodatabas.*
+ 
 ### DF-2 Visa laboratoriesvar
 | Ref | Element | Typ | Data som hanteras | Protokoll | Trust boundary passeras? | Känt eller antaget? |
 |---|---|---|---|---|---|---|
-| E1 | Patient (autentiserad) | EE | | – | | |
-| E2 | Patientportal | P | | | | |
-| E5 | EHR-system | P | | | | |
-| E6 | Labb-/EHR-databas | DS | | | | |
-| F2.1 | Patient → Portal: request lab results | DF | | ? | | |
-| F2.2 | Portal → EHR: request | DF | | ? | | |
-| F2.3 | EHR → DB: retrieve lab data | DF | | ? | | |
-| F2.4 | DB → EHR: results | DF | | ? | | |
-| F2.5 | EHR → Portal: results (*om authorised*) | DF | | ? | | |
-| F2.6 | Portal → Patient: display | DF | | ? | | |
-
+| E1 | Patient (autentiserad) | EE | Begäran om labbsvar | – | – | Känt |
+| E2 | Patientportal | P | Token, labbsvar | – | – | Känt |
+| E5 | EHR-system | P | Hälsodata | – | – | Känt |
+| E6 | Patient data repository | DS | Hälsodata, labbsvar | – | – | Känt (labbsvar här: antaget) |
+| F2.1 | Patient → Portal: request lab results | DF | Begäran, token | Okänt | TB-1 | Antaget |
+| F2.2 | Portal → EHR (via WAF): request | DF | Patient-ID, begäran | Okänt | TB-2 | Antaget |
+| F2.3 | EHR → Repository: retrieve lab data | DF | Patient-ID | Okänt | Nej | Antaget |
+| F2.4 | Repository → EHR: results | DF | Labbsvar | Okänt | Nej | Antaget |
+| F2.5 | EHR → Portal (via WAF): results (om behörig) | DF | Labbsvar | Okänt | TB-2 | Antaget |
+| F2.6 | Portal → Patient: display | DF | Labbsvar | Okänt | TB-1 | Antaget |
+ 
 ### Trust boundaries
 | ID | Gräns mellan | Var i flödet (ref) | Vad förändras (identitet / information / tillit) | Bekräftad i modellen? |
 |---|---|---|---|---|
-| TB-1 | | | | ☐ |
-| TB-2 | | | | ☐ |
-
+| TB-1 | Internet och DMZ | F1.1, F1.6, F2.1, F2.6 | Obetrodd användare når publik tjänst, identiteten måste verifieras | ☑ |
+| TB-2 | DMZ och internt nät | F1.2, F1.5, F2.2, F2.5 | Publik zon når identitets- och patientdata | ☑ |
+| TB-3 | Management network och internt nät | IT-leverantörens administration | Högre behörighet än vanliga användare (U-001) | ☑ |
+ 
 **Viktiga unknowns att ta ställning till:**
-- Var sker **auktorisationen** i DF-2: i portalen, i EHR eller båda? (Data flows-dokumentet säger bara "assuming the request is authorised".)
-- Är IdP intern eller en extern leverantör?
+- Var sker **auktorisationen** i DF-2: i portalen, i EHR eller båda?
+- Drivs IdP av MediNova eller av en extern leverantör?
 - Vilka protokoll används på flödena?
-
+ 
 ---
-
+ 
 ## 3. STRIDE-matris per element
-
+ 
 Vilka kategorier som brukar vara relevanta per elementtyp: **EE** S, R · **P** S, T, R, I, D, E · **DS** T, R, I, D · **DF** T, I, D.
 Markera med `x` där ni ser ett plausibelt hot, och ange kandidat-ID (se avsnitt 4). Lämna tomt om ni inte ser något, och skriv `n/a` med kort motivering om kategorin inte är relevant.
-
+ 
 | Ref | Element | S | T | R | I | D | E | Kommentar |
 |---|---|---|---|---|---|---|---|---|
-| E1 | Patient | | – | | – | – | – | |
-| E2 | Patientportal | | | | | | | |
-| E3 | IdP | | | | | | | |
-| E4 | Användarkontodatabas | – | | | | | – | |
-| E5 | EHR-system | | | | | | | |
-| E6 | Labb-/EHR-databas | – | | | | | – | |
-| F1.1–F1.6 | Inloggningsflöden | – | | – | | | – | |
-| F2.1–F2.6 | Labbsvarsflöden | – | | – | | | – | |
-
+| E1 | Patient | C-01 | – | T-03 | – | – | – | |
+| E2 | Patientportal | C-05 | | T-03, C-11 | C-06 | T-05 | C-05, C-10 | |
+| E3 | IdP | C-02 | | T-03 | | C-04 | C-05 | |
+| E7 | Reverse proxy / WAF | | | | | T-05 | | |
+| E5 | EHR-system | | T-04 | C-11 | C-06 | C-09 | C-10 | |
+| E6 | Patient data repository | – | T-04 | | C-06 | C-09 | – | |
+| F1.1–F1.6 | Inloggningsflöden | – | C-03 | – | C-01 | T-05 | – | |
+| F2.1–F2.6 | Labbsvarsflöden | – | C-07 | – | C-08 | T-05 | – | |
+ 
 ---
-
+ 
 ## 4. Kandidathot (brainstorm)
-
+ 
 Startfrågorna kommer från Data flows-dokumentet. Kategorin i kolumnen är en *förslag*, så motivera eller ändra den.
-
+ 
 | Kand-ID | Startfråga / idé | Element (ref) | Möjlig STRIDE | Plausibel enligt fakta? | Gå vidare? |
 |---|---|---|---|---|---|
-| C-01 | Någon stjäl en patients lösenord | E1, F1.1 | S | | ☐ |
-| C-02 | En angripare utger sig för att vara IdP | E3, F1.5 | S | | ☐ |
-| C-03 | Någon manipulerar autentiseringssvaret | F1.4, F1.5 | T (→ S/E) | | ☐ |
-| C-04 | IdP blir otillgänglig | E3 | D | | ☐ |
-| C-05 | Åtkomst till en annan patients konto | E2, E3 | S / E | | ☐ |
-| C-06 | Patient ändrar patient-ID i requesten | F2.1, F2.2 | E / I | | ☐ |
-| C-07 | Någon ändrar laboratoriesvar | E6, F2.3–F2.5 | T | | ☐ |
-| C-08 | Obehörig fångar upp labbsvar i transit | F2.5, F2.6 | I | | ☐ |
-| C-09 | EHR blir otillgängligt | E5 | D | | ☐ |
-| C-10 | Hur vet systemet att patienten får se just dessa svar? | E2, E5 | E | | ☐ |
-| C-11 | *Repudiation:* kan en åtkomst till labbsvar förnekas (saknas loggning av vem som såg vad)? | E2, E5 | R | | ☐ |
-| C-12 | | | | | ☐ |
-
-> Inga av startfrågorna handlar om **Repudiation**, så C-11 är tillagd för att ni ska ta ställning till den kategorin.
-
+| C-01 | Någon stjäl en patients lösenord | E1, F1.1 | S | Ja, portalen har inloggning; metod okänd (U-015) | ☐ |
+| C-02 | En angripare utger sig för att vara IdP | E3, F1.5 | S | Osäkert, IdP-kopplingen är inte känd | ☐ |
+| C-03 | Någon manipulerar autentiseringssvaret | F1.5 | T (→ S/E) | Osäkert, protokoll okänt | ☐ |
+| C-04 | IdP blir otillgänglig | E3 | D | Ja, inloggningen beror på IdP | ☐ |
+| C-05 | Åtkomst till en annan patients konto | E2, E3 | S / E | Ja, jfr E-019 | ☐ |
+| C-06 | Patient ändrar patient-ID i requesten | F2.1, F2.2 | E / I | Ja, om behörighet inte kontrolleras per begäran (U-005) | ☐ |
+| C-07 | Någon ändrar laboratoriesvar | E6, F2.3–F2.5 | T | Ja, jfr E-020; vem som kan ändra är okänt (U-022) | ☑ |
+| C-08 | Obehörig fångar upp labbsvar i transit | F2.5, F2.6 | I | Osäkert, kryptering okänd | ☐ |
+| C-09 | EHR blir otillgängligt | E5, E6 | D | Ja, orsak och skydd okända | ☐ |
+| C-10 | Hur vet systemet att patienten får se just dessa svar? | E2, E5 | E | Ja, auktorisationen är okänd (U-005) | ☐ |
+| C-11 | *Repudiation:* kan en åtkomst till labbsvar förnekas (saknas loggning av vem som såg vad)? | E2, E5 | R | Ja, loggningen är okänd (U-007) | ☐ |
+| C-12 | Portalen överbelastas (DDoS / slowloris) | E2 | D | Ja, portalen nås från internet; befintligt skydd okänt (U-020) | ☑ |
+ 
 ---
-
+ 
 ## 5. Prioritering: tre threats som går vidare
-
+ 
 | Prio | Kand-ID → Threat ID | Kort titel | Varför prioriterad (patient / information / verksamhet) |
 |---|---|---|---|
-| 1 | → T-01 | | |
-| 2 | → T-02 | | |
-| 3 | → T-03 | | |
-
+| 1 | C-07 → T-04 | Labbsvar ändras obehörigt | Patientsäkerhet: felaktigt svar kan ge fel diagnos eller behandling |
+| 2 | Ny (jfr C-11) → T-03 | Inloggning kan inte styrkas | Försvårar utredning av obehörig åtkomst och intrång (E-019, E-020) |
+| 3 | C-12 → T-05 | Portalen överbelastas | Patienter kan inte logga in eller se provsvar |
+ 
 ---
-
+ 
 ## 6. Threat records
-
-> Kopiera blocket för varje threat. Fullständiga records kan också flyttas till `threat-records.md`.
-> Kursens tips: i första omgången kan ni fylla i scenarierna och vänta med STRIDE-kategori och control. Fyll i dem efter diskussionen.
-
-### T-01: *[kort titel]*
-
-| Fält | Innehåll |
-|---|---|
-| **Threat ID** | T-01 |
-| **Component or data flow** | *Ref från avsnitt 2, t.ex. F2.2 Portal → EHR* |
-| **STRIDE category** | |
-| **Motivering för kategorin** | *Varför denna kategori och inte en annan?* |
-| **Threat scenario** | *En specifik händelse: vem gör vad, mot vilket mål.* |
-| **Attack path / prerequisites** | *Steg för steg, och vad som måste vara sant för att det ska fungera.* |
-| **Potential consequence** | *C / I / A, patient, vårdverksamhet.* |
-| **Proposed control** | |
-| **Varför controlen adresserar scenariot** | *Minskar den sannolikhet eller konsekvens för just detta scenario?* |
-| **Assumptions and unknowns** | *Vad är inte bekräftat? Ange A/E/U-ID.* |
-| **Källa / underlag** | *Systemmodell, fakta, AI-förslag (verifierat?)* |
-
-### T-02: *[kort titel]*
-
-| Fält | Innehåll |
-|---|---|
-| **Threat ID** | T-02 |
-| **Component or data flow** | |
-| **STRIDE category** | |
-| **Motivering för kategorin** | |
-| **Threat scenario** | |
-| **Attack path / prerequisites** | |
-| **Potential consequence** | |
-| **Proposed control** | |
-| **Varför controlen adresserar scenariot** | |
-| **Assumptions and unknowns** | |
-| **Källa / underlag** | |
-
-### T-03: *[kort titel]*
-
-| Fält | Innehåll |
-|---|---|
-| **Threat ID** | T-03 |
-| **Component or data flow** | |
-| **STRIDE category** | |
-| **Motivering för kategorin** | |
-| **Threat scenario** | |
-| **Attack path / prerequisites** | |
-| **Potential consequence** | |
-| **Proposed control** | |
-| **Varför controlen adresserar scenariot** | |
-| **Assumptions and unknowns** | |
-| **Källa / underlag** | |
-
-<details>
-<summary>Exempel från kursens mall</summary>
-
-**T-01:** An attacker with a valid patient account manipulates a request to retrieve another patient's lab results. If the backend does not verify authorisation for the requested record, confidential health information could be disclosed.
-**Proposed control:** perform server-side object-level authorisation checks for every request.
-</details>
-
+ 
+De fullständiga posterna för T-03, T-04 och T-05 finns i [threat-records.md](threat-records.md).
+ 
 ---
-
+ 
 ## 7. Peer review
-
+ 
 **Granskare:** ______  **Datum:** ______
-
-| Kriterium | T-01 | T-02 | T-03 |
+ 
+| Kriterium | T-03 | T-04 | T-05 |
 |---|---|---|---|
 | Scenariot beskriver vad en attacker eller obehörig användare kan göra | ☐ | ☐ | ☐ |
 | Threaten är plausibel utifrån etablerade MediNova-fakta | ☐ | ☐ | ☐ |
@@ -214,22 +162,24 @@ Startfrågorna kommer från Data flows-dokumentet. Kategorin i kolumnen är en *
 | STRIDE-kategorin passar och kan försvaras | ☐ | ☐ | ☐ |
 | Inga påhittade tekniska detaljer | ☐ | ☐ | ☐ |
 | Controlen minskar sannolikhet eller konsekvens för just detta scenario | ☐ | ☐ | ☐ |
-
+ 
 ### Feedback och åtgärd
 | Threat | Feedback från granskare | Gruppens åtgärd | Status |
 |---|---|---|---|
-| T-01 | | | Öppen / Åtgärdad / Avvisad (motivera) |
-| T-02 | | | |
-| T-03 | | | |
-
+| T-03 | Väntar på granskning | | Öppen |
+| T-04 | Väntar på granskning | | Öppen |
+| T-05 | Väntar på granskning | | Öppen |
+ 
 ---
-
+ 
 ## 8. Spårbarhet och nästa steg
-
+ 
 | Threat | → Risk ID (Risk Register v1) | Nya A/E/U-poster | AI-förslag använt? (ref AI-use log) |
 |---|---|---|---|
-| T-01 | R-01 | | ☐ Ja ☐ Nej |
-| T-02 | R-02 | | ☐ Ja ☐ Nej |
-| T-03 | R-03 | | ☐ Ja ☐ Nej |
-
+| T-04 | R-01 | U-022, U-023 | ☑ Ja ☐ Nej (Linus, logg saknas) |
+| T-03 | R-02 | U-019 | ☑ Ja ☐ Nej (Simon, 2026-12-16) |
+| T-05 | R-03 | U-020, U-021 | ☐ Ja ☐ Nej (bekräftas av Ibrahim) |
+ 
+**AI-stöd i detta dokument:** Utkastet till avsnitt 1–5 och 8 är framtaget med Claude 2026-12-27 och ska kontrolleras och föras in i AI-use log.
+ 
 **Inför torsdagen (risk):** Varje threat ovan ska kunna bli en risk med Likelihood × Impact (1–5), owner, treatment och preliminär residual risk.

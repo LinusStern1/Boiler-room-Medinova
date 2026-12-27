@@ -65,6 +65,7 @@ och källa eller beslut kan följas i efterhand.
 | E-030 | HR får meddelanden från okänd avsändare med uppmaning att skriva och vidarebefordra meddelanden till chefer. | Client meeting | Gruppen / 2026-12-09 | Medel | A-009, U-014 | Mönstret liknar social engineering, t.ex. VD-bedrägeri. |
 | E-031 | login använder sig av cookies / Autherisation tokens | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
 | E-032 | Login sessioner är öppna i 30 minuter | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
+| E-033 | Nätverksdiagrammet visar EHR, patient data repository och identity provider (AD/Entra ID) i det interna nätet, och portal och WAF i DMZ. | Diagrams/Network_diagram.png | Simon / 2026-12-27 | Medel | A-002, U-003 | Ange vem som tagit fram diagrammet. |
 
 ## Unknowns-logg
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
@@ -90,6 +91,8 @@ och källa eller beslut kan följas i efterhand.
 | U-019 | Loggas inloggningar och sessioner i patientportalen/IdP (användar-ID, tid, källa, lyckad/misslyckad), hur länge sparas de och kan de ändras eller raderas? | Avgör om en inloggning kan styrkas i efterhand (T-03) och om incidenter som E-019/E-020 kan utredas. | Hög | Klienten, IT-leverantören (E-023) | - | U-007, E-031, E-032 |
 | U-020 | Har portalen skydd mot överbelastning, rate-limiting och tidgränsare | Risk för systemet blir otillgänglig vid DDoS attack | Hög | Klient | - | E-002, E-012, E-025 |
 | U-021 | Övervakas överbelastning och vem larmas? | Viktig att veta när incident händer och kan motverka det för att behålla Availibity | Medel | Klient | - | |
+| U-022 | Vilka roller och leverantörer kan ändra labbresultat i journalsystemet? | Avgör sannolikheten för T-04. | Hög | Klienten, IT-leverantören | - | U-001 |
+| U-023 | Kommer labbresultat från egna instrument, ett externt labb eller båda? | Avgör var en ändring kan ske. | Medel | Klienten | - | E-004 |
 
 # Veckovis Review
 - [ ] Vilka nya evidensposter har tillkommit och vilka tidigare slutsatser påverkas?
