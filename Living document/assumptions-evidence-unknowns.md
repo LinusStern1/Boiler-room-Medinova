@@ -18,7 +18,7 @@ och källa eller beslut kan följas i efterhand.
 | Assumption ID | Antagande | Grund / relaterad evidens | Säkerhet | Konsekvens om fel | Verifieringsmetod | Ägare / status |
 |---|---|---|---|---|---|---|
 |A-001|IT-leverantören har adminbehörighet i MediNovas system.|E-005, E-006|Medel|Vi ritar fel gräns mellan MediNova och leverantören.| Fråga klienten och be att få se avtal eller behörighetslista (U-001). |  |  |
-| A-002 |"Lagras lokalt" betyder att journalsystemet körs på en server hos MediNova.  | E-008, E-009 | låg | Journaldata kan ligga hos en leverantör eller i molnet, och då blir dataflödena fel.  | Fråga var servern står och vem som driftar den (U-003). |  |
+| A-002 | "Lagras lokalt" betyder att journalsystemet körs på en server hos MediNova. | E-008, E-009, E-033 | Medel | Journaldata kan ligga hos en leverantör eller i molnet, och då blir dataflödena fel. | Jämfört med nätverksdiagrammet (E-033), som visar EHR i det interna nätet. Vem som driftar systemet är fortfarande öppet (U-003). | Gruppen / Verified 2026-12-27 |
 |A-003  |Personalen loggar in i journalsystemet med säkerhetskort och lösenord.  | Gruppens gissning före klientsvaren. Kan krocka med E-007. |låg | Vi beskriver fel inloggning i dataflödet. |Be klienten beskriva en inloggning steg för steg (U-005).  |  |
 |A-004  |Portalen som externa partner använder är samma som patientportalen.  | E-002, E-011 | låg |Vi missar ett system eller blandar ihop patienters och partners åtkomst. | Fråga vilken portal som avses (U-004). |  |
 |  A-005 |Journal-, boknings- och betalsystem är de mest verksamhetskritiska tjänsterna.  | Gruppens bedömning, E-013 | Medel | Vi prioriterar fel tillgångar. | Låt klienten rangordna tjänsterna (U-002). |  |

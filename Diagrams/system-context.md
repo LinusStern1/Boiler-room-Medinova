@@ -5,21 +5,21 @@ DF-1 = patientinloggning (F1.x), DF-2 = visa labbsvar (F2.x). Varje ram är en p
 ```mermaid
 flowchart LR
   subgraph EXT["Users (external) och internet"]
-    E1["E1 Patient (A01)"]
-    IT["IT-leverantör (A02)"]
+    E1["E1 Patient"]
+    IT["IT-leverantör"]
   end
   subgraph DMZ["DMZ, public-facing"]
-    E2["E2 Patientportal (A04)"]
-    WAF["Reverse proxy / WAF (A05)"]
+    E2["E2 Patientportal"]
+    WAF["E7 Reverse proxy / WAF"]
   end
   subgraph MGMT["Management network"]
-    ADM["Admin systems (A11)"]
+    ADM["Admin systems"]
   end
   subgraph INT["Internal network"]
-    E3["E3 Identity provider, AD/Entra ID (A06)"]
-    E5["E5 EHR (A08)"]
-    E6[("E6 Patient data repository (A09)")]
-    SIEM["Logging och SIEM (A15)"]
+    E3["E3 Identity provider, AD/Entra ID"]
+    E5["E5 EHR"]
+    E6[("E6 Patient data repository")]
+    SIEM["Logging och SIEM"]
   end
 
   E1 -->|F1.1 credentials| E2
