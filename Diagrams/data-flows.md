@@ -74,8 +74,8 @@ flowchart TD
 | ID | From | To | Information | Status |
 |---|---|---|---|---|
 | DF-01 | Patient | Patient portal | Booking requests and healthcare information | General use known |
-| DF-02 | Patient portal | Electronic patient records | Patient and booking information | Technical connection unknown |
-| DF-03 | Diagnostic equipment | Electronic patient records | Diagnostic results | Exact data flow unknown |
+| DF-02 | Diagnostic equipment | Electronic patient records | Diagnostic results | Exact data flow unknown |
+| DF-03 | Patient portal | Electronic patient records | Patient and booking information | Technical connection unknown |
 | DF-04 | Patient portal | Payment service | Payment information related to bookings | Exact connection unknown |
 | DF-05 | MediNova | 1177 | Patient-related information and referrals | Exact exchange unknown |
 | DF-06 | MediNova | Försäkringskassan | Healthcare administration information | Exact exchange unknown |
