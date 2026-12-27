@@ -65,7 +65,7 @@ och källa eller beslut kan följas i efterhand.
 | E-030 | HR får meddelanden från okänd avsändare med uppmaning att skriva och vidarebefordra meddelanden till chefer. | Client meeting | Gruppen / 2026-12-09 | Medel | A-009, U-014 | Mönstret liknar social engineering, t.ex. VD-bedrägeri. |
 | E-031 | login använder sig av cookies / Autherisation tokens | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
 | E-032 | Login sessioner är öppna i 30 minuter | Svar från IT-ansvarig | 2026-12-16 | Hög | - |  |
-| E-033 | Nätverksdiagrammet visar EHR, patient data repository och identity provider (AD/Entra ID) i det interna nätet, och portal och WAF i DMZ. | Diagrams/Network_diagram.png | Simon / 2026-12-27 | Medel | A-002, U-003 | Ange vem som tagit fram diagrammet. |
+| E-033 | Nätverksdiagrammet visar EHR, patient data repository och identity provider (AD/Entra ID) i det interna nätet, och portal och WAF i DMZ. | Diagrams/Network_diagram.png | Simon / 2026-12-27 | Medel | A-002, U-003 | |
 
 ## Unknowns-logg
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
